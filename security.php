@@ -38,4 +38,4 @@ function isCorrectCaptcha(string $answer): bool
     unset($_SESSION['captchaAnswer']);
 
     return $correct !== null && $answer === (string) $correct;
-}
+} 
