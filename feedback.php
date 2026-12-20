@@ -5,6 +5,7 @@ $errors = [];
 $success = false;
 
 $name = trim((string) filter_input(INPUT_POST, 'name'));
+$email = trim((string) filter_input(INPUT_POST, 'email'));
 
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 5],
@@ -23,6 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
     }
 
+// Validate email
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = 'Masukkan email yang sah.';
+}
     // Validate rating
     if (!is_int($rating)) {
         $errors[] = 'Beri penilaian dari 1 hingga 5.';
@@ -51,9 +56,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php if ($success): ?>
 
     <p>
-        Terima kasih, <?= escape($name) ?>.
-        Penilaian anda: <?= $rating ?>.
-    </p>
+    Terima kasih, <?= escape($name) ?>.
+    Email: <?= escape($email) ?>.
+    Penilaian anda: <?= $rating ?>.
+</p>
 
 <?php else: ?>
 
@@ -69,6 +75,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Nama:
             <input name="name" value="<?= escape($name) ?>">
         </p>
+
+        <p>
+             Email:
+              <input type="email" name="email"
+           value="<?= escape($email) ?>">
+       </p>
 
         <p>
             Penilaian (1–5):
@@ -88,3 +100,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </body>
 </html>
+
