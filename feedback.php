@@ -78,7 +78,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
         <p>
              Email:
-              <input type="email" name="email"
+              <input type="text" name="email"
            value="<?= escape($email) ?>">
        </p>
 
